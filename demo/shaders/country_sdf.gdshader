@@ -7,10 +7,8 @@ uniform float max_distance : hint_range(1.0, 50.0, 1.0) = 10.0;
 vec4 get_province_color(vec2 uv)
 {
 	vec4 lookup = texture(lookup_map, uv);
-	vec2 province_id = lookup.rg * 255.0;
-	vec2 color_map_size = vec2(textureSize(color_map, 0));
-	vec2 color_uv = province_id / color_map_size;
-	return texture(color_map, color_uv);
+	vec2 province_id = lookup.rg;
+	return texture(color_map, province_id);
 }
 
 void fragment()
@@ -51,7 +49,6 @@ void fragment()
 		}
 	}
 
-	// Normalize distance to 0-1 range and output
 	float normalized_distance = min_distance / max_distance;
 	COLOR = vec4(vec3(normalized_distance), 1.0);
 }

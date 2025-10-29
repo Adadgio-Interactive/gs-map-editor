@@ -48,12 +48,6 @@ shader_parameter/lookup_map = ExtResource("6_85g3d")
 shader_parameter/mask_map = ExtResource("7_ya4ey")
 shader_parameter/max_distance = 16.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6xl0"]
-shader = ExtResource("8_ya4ey")
-shader_parameter/lookup_map = ExtResource("6_85g3d")
-shader_parameter/color_map = ExtResource("5_tipki")
-shader_parameter/max_distance = 10.0
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_choun"]
 viewport_path = NodePath("Map/Subviewports/CountryDistanceField")
 
@@ -75,6 +69,12 @@ shader_parameter/gradient_strength = 0.26
 shader_parameter/edge_size = 0.106
 shader_parameter/province_size_size = 0.0341
 shader_parameter/province_border_color = Color(0, 0, 0, 0.0588235)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6xl0"]
+shader = ExtResource("8_ya4ey")
+shader_parameter/lookup_map = ExtResource("6_85g3d")
+shader_parameter/color_map = ExtResource("5_tipki")
+shader_parameter/max_distance = 10.0
 
 [node name="Node" type="Node"]
 
@@ -20792,6 +20792,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorOutput" type="SubViewport" parent="Map/Subviewports"]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(5632, 2048)
+
+[node name="Output" type="ColorRect" parent="Map/Subviewports/ColorOutput"]
+material = SubResource("ShaderMaterial_ya4ey")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="CountryDistanceField" type="SubViewport" parent="Map/Subviewports"]
 disable_3d = true
 handle_input_locally = false
@@ -20800,19 +20813,6 @@ render_target_update_mode = 1
 
 [node name="Output" type="ColorRect" parent="Map/Subviewports/CountryDistanceField"]
 material = SubResource("ShaderMaterial_o6xl0")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorOutput" type="SubViewport" parent="Map/Subviewports"]
-disable_3d = true
-handle_input_locally = false
-size = Vector2i(5632, 2048)
-
-[node name="Output" type="ColorRect" parent="Map/Subviewports/ColorOutput"]
-material = SubResource("ShaderMaterial_ya4ey")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

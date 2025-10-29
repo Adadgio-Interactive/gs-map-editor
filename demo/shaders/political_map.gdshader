@@ -22,10 +22,8 @@ bool colors_equal(vec4 a, vec4 b)
 vec4 get_province_color(vec2 uv)
 {
 	vec4 lookup = texture(lookup_map, uv);
-	vec2 province_id = lookup.rg * 255.0;
-	vec2 color_map_size = vec2(textureSize(color_map, 0));
-	vec2 color_uv = province_id / color_map_size;
-	return texture(color_map, color_uv);
+	vec2 province_id = lookup.rg;
+	return texture(color_map, province_id);
 }
 
 void fragment()
